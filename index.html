@@ -32,13 +32,41 @@
       background-size:44px 44px;
       mask-image:radial-gradient(circle at 50% 45%, black 25%, transparent 85%);
     }
-    .stars{position:fixed; inset:0; pointer-events:none;}
+    .stars{position:fixed; inset:0; pointer-events:none; overflow:hidden;}
     .star{
       position:absolute; width:2px; height:2px; border-radius:50%; background:#fff; opacity:.35;
       animation: twinkle 3.5s ease-in-out infinite;
       box-shadow:0 0 10px rgba(255,255,255,.35);
     }
     @keyframes twinkle{0%,100%{opacity:.15; transform:scale(1)}50%{opacity:.75; transform:scale(1.8)}}
+
+    /* Small falling stars */
+    .shooting-stars{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1;}
+    .falling-star{
+      position:absolute; top:-12vh; width:2px; height:2px; border-radius:50%;
+      background:rgba(255,255,255,.95);
+      box-shadow:0 0 8px rgba(255,255,255,.9), 0 0 16px rgba(134,217,174,.35);
+      opacity:0;
+      transform:rotate(35deg);
+      animation: starFall linear infinite;
+    }
+    .falling-star::after{
+      content:""; position:absolute; right:2px; top:50%; width:var(--tail, 70px); height:1px;
+      transform:translateY(-50%);
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(200,255,235,.25), rgba(255,255,255,.85));
+      filter:blur(.2px);
+    }
+    .falling-star.alt{
+      box-shadow:0 0 8px rgba(255,255,255,.9), 0 0 16px rgba(124,199,255,.35);
+    }
+    .falling-star.alt::after{
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(180,225,255,.25), rgba(255,255,255,.85));
+    }
+    @keyframes starFall{
+      0%{ opacity:0; transform:translate3d(0,0,0) rotate(35deg); }
+      8%{ opacity:.9; }
+      100%{ opacity:0; transform:translate3d(140px,120vh,0) rotate(35deg); }
+    }
 
     .wrap{
       position:relative; min-height:100%; display:grid; place-items:center; padding:24px;
@@ -315,6 +343,7 @@
 <body>
   <div class="grid"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="shooting-stars" id="shootingStars" aria-hidden="true"></div>
   <div class="side-glow left" aria-hidden="true"></div>
   <div class="side-glow right" aria-hidden="true"></div>
   <div class="flash" id="flash"></div>
@@ -378,6 +407,25 @@
           s.style.width = size + 'px';
           s.style.height = size + 'px';
           stars.appendChild(s);
+        }
+      }
+
+      // small falling stars
+      var shootingStars = document.getElementById('shootingStars');
+      if (shootingStars) {
+        var count = 10;
+        for (var j = 0; j < count; j++) {
+          var fs = document.createElement('span');
+          fs.className = 'falling-star' + (j % 3 === 0 ? ' alt' : '');
+          fs.style.left = (Math.random() * 100) + '%';
+          fs.style.animationDelay = (Math.random() * 10) + 's';
+          fs.style.animationDuration = (6 + Math.random() * 6) + 's';
+          var fsSize = 1 + Math.random() * 1.6;
+          fs.style.width = fsSize + 'px';
+          fs.style.height = fsSize + 'px';
+          var tail = 45 + Math.random() * 55;
+          fs.style.setProperty('--tail', tail + 'px');
+          shootingStars.appendChild(fs);
         }
       }
 
