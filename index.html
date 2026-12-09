@@ -299,6 +299,7 @@
       var target = 'https://vibewkd-coder.github.io/vibewkd/';
       var btn = document.getElementById('portalBtn');
       var opened = false;
+      var navTimer = null;
 
       // tiny stars
       var stars = document.getElementById('stars');
@@ -317,12 +318,23 @@
         }
       }
 
+      function resetPortal() {
+        opened = false;
+        if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+        document.body.classList.remove('opening');
+      }
+
+      // Fix back/forward cache: when returning from dashboard, reset the portal state.
+      window.addEventListener('pageshow', function () {
+        resetPortal();
+      });
+
       function openPortal() {
         if (opened) return;
         opened = true;
         document.body.classList.add('opening');
         try { sessionStorage.setItem('vibewkd_portal_opened', '1'); } catch (_) {}
-        setTimeout(function () { window.location.href = target; }, 850);
+        navTimer = setTimeout(function () { window.location.href = target; }, 850);
       }
 
       btn.addEventListener('click', openPortal);
