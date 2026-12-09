@@ -69,79 +69,81 @@
 
     /* Small blackhole animation */
     .blackhole{
-      position:fixed; left:72%; top:16vh; width:150px; height:90px;
+      position:fixed; left:72%; top:16vh; width:170px; height:120px;
       pointer-events:none; z-index:1;
       background:transparent;
-      filter:drop-shadow(0 0 12px rgba(124,199,255,.06));
-      contain:layout style paint;
+      filter:drop-shadow(0 0 10px rgba(124,199,255,.06));
+      contain:layout style;
       transform-origin:50% 50%;
-      animation: bhDrift 14s ease-in-out infinite;
+      animation: bhDrift 16s ease-in-out infinite;
       will-change: transform;
-      opacity:.82;
+      opacity:.8;
+      overflow:visible;
     }
     .bh-glow{
-      position:absolute; inset:-22% -12%;
+      position:absolute; left:10%; top:18%; width:80%; height:64%;
       border-radius:50%;
-      background:radial-gradient(ellipse at 50% 50%, rgba(124,199,255,.10) 0%, rgba(134,217,174,.06) 28%, rgba(0,0,0,0) 72%);
+      background:radial-gradient(ellipse at 50% 50%, rgba(124,199,255,.10) 0%, rgba(134,217,174,.06) 30%, rgba(0,0,0,0) 74%);
       filter:blur(8px);
-      opacity:.6;
-      animation: bhPulse 4.8s ease-in-out infinite;
+      opacity:.55;
+      animation: bhPulse 5s ease-in-out infinite;
       mix-blend-mode:screen;
     }
     .bh-disk{
-      position:absolute; inset:0;
+      position:absolute; left:50%; top:50%; width:140px; height:140px; margin:-70px 0 0 -70px;
       border-radius:50%;
       background:conic-gradient(from 0deg,
         rgba(0,0,0,0) 0deg,
-        rgba(124,199,255,.0) 35deg,
-        rgba(134,217,174,.38) 80deg,
-        rgba(255,210,138,.48) 120deg,
-        rgba(124,199,255,.40) 170deg,
-        rgba(167,139,250,.24) 220deg,
+        rgba(124,199,255,0) 35deg,
+        rgba(134,217,174,.34) 80deg,
+        rgba(255,210,138,.44) 120deg,
+        rgba(124,199,255,.36) 170deg,
+        rgba(167,139,250,.22) 220deg,
         rgba(0,0,0,0) 290deg,
         rgba(0,0,0,0) 360deg);
-      -webkit-mask:radial-gradient(ellipse at center, transparent 0 44%, #000 48% 63%, transparent 70%);
-              mask:radial-gradient(ellipse at center, transparent 0 44%, #000 48% 63%, transparent 70%);
-      transform:rotate(-14deg) scaleY(.72);
-      animation: bhSpin 10s linear infinite;
-      opacity:.85;
+      -webkit-mask:radial-gradient(ellipse 50% 34% at 50% 50%, transparent 0 56%, #000 62% 78%, transparent 84%);
+              mask:radial-gradient(ellipse 50% 34% at 50% 50%, transparent 0 56%, #000 62% 78%, transparent 84%);
+      transform:rotate(-14deg);
+      animation: bhSpin 11s linear infinite;
+      opacity:.82;
       mix-blend-mode:screen;
     }
     .bh-ring{
-      position:absolute; left:12%; right:12%; top:30%; bottom:30%;
+      position:absolute; left:50%; top:50%; width:108px; height:38px; margin:-19px 0 0 -54px;
       border-radius:50%;
-      border:1px solid rgba(170,225,255,.18);
-      box-shadow:0 0 8px rgba(124,199,255,.12), inset 0 0 8px rgba(255,210,138,.06);
+      border:1px solid rgba(170,225,255,.16);
+      box-shadow:0 0 8px rgba(124,199,255,.10);
+      background:transparent;
       transform:rotate(-14deg);
     }
     .bh-core{
-      position:absolute; left:50%; top:50%; width:44px; height:26px; margin:-13px 0 0 -22px;
+      position:absolute; left:50%; top:50%; width:46px; height:24px; margin:-12px 0 0 -23px;
       border-radius:50%;
-      background:radial-gradient(ellipse at 40% 40%, rgba(25,32,40,.35) 0%, rgba(5,7,9,.62) 52%, rgba(0,0,0,.88) 78%, rgba(0,0,0,0) 100%);
-      box-shadow:
-        0 0 10px rgba(124,199,255,.08),
-        0 0 18px rgba(134,217,174,.04);
+      background:radial-gradient(ellipse at 40% 38%, rgba(28,36,44,.28) 0%, rgba(6,8,11,.68) 52%, rgba(0,0,0,.92) 76%, rgba(0,0,0,0) 100%);
+      box-shadow:0 0 12px rgba(124,199,255,.06);
     }
     .bh-core::before{
-      content:""; position:absolute; inset:-6px -10px; border-radius:50%;
-      border:1px solid rgba(134,217,174,.14);
+      content:""; position:absolute; inset:-5px -10px; border-radius:50%;
+      border:1px solid rgba(134,217,174,.12);
       transform:rotate(-14deg);
-      opacity:.85;
+      opacity:.8;
+      background:transparent;
     }
 
     .blackhole.blackhole-sm{
-      left:16%; top:68vh; width:96px; height:58px;
-      opacity:.58;
-      animation: bhDriftSm 16s ease-in-out infinite reverse;
-      filter:drop-shadow(0 0 8px rgba(124,199,255,.05));
+      left:16%; top:68vh; width:110px; height:80px;
+      opacity:.55;
+      animation: bhDriftSm 18s ease-in-out infinite reverse;
+      filter:drop-shadow(0 0 8px rgba(124,199,255,.04));
       background:transparent;
     }
-    .blackhole.blackhole-sm .bh-core{ width:30px; height:18px; margin:-9px 0 0 -15px; }
-    .blackhole.blackhole-sm .bh-disk{ animation-duration: 12s; opacity:.75; }
-    .blackhole.blackhole-sm .bh-glow{ opacity:.55; }
+    .blackhole.blackhole-sm .bh-disk{ width:92px; height:92px; margin:-46px 0 0 -46px; animation-duration:13s; opacity:.72; }
+    .blackhole.blackhole-sm .bh-ring{ width:72px; height:26px; margin:-13px 0 0 -36px; }
+    .blackhole.blackhole-sm .bh-core{ width:32px; height:18px; margin:-9px 0 0 -16px; }
+    .blackhole.blackhole-sm .bh-glow{ opacity:.45; }
 
-    @keyframes bhSpin{ to{ transform:rotate(346deg) scaleY(.72); } }
-    @keyframes bhPulse{ 0%,100%{ transform:scale(1); opacity:.62; } 50%{ transform:scale(1.05); opacity:.85; } }
+    @keyframes bhSpin{ to{ transform:rotate(346deg); } }
+    @keyframes bhPulse{ 0%,100%{ transform:scale(1); opacity:.52; } 50%{ transform:scale(1.05); opacity:.72; } }
     @keyframes bhDrift{
       0%,100%{ transform:translate3d(0,0,0); }
       25%{ transform:translate3d(-14px,8px,0); }
@@ -156,9 +158,13 @@
     }
 
     @media (max-width: 700px){
-      .blackhole{ width:104px; height:64px; left:auto; right:4vw; top:10vh; opacity:.72; }
-      .bh-core{ width:32px; height:20px; margin:-10px 0 0 -16px; }
-      .blackhole.blackhole-sm{ width:72px; height:44px; left:6vw; top:72vh; right:auto; opacity:.5; }
+      .blackhole{ width:120px; height:84px; left:auto; right:4vw; top:10vh; opacity:.68; }
+      .bh-disk{ width:96px; height:96px; margin:-48px 0 0 -48px; }
+      .bh-ring{ width:76px; height:28px; margin:-14px 0 0 -38px; }
+      .bh-core{ width:34px; height:18px; margin:-9px 0 0 -17px; }
+      .blackhole.blackhole-sm{ width:78px; height:58px; left:6vw; top:72vh; right:auto; opacity:.46; }
+      .blackhole.blackhole-sm .bh-disk{ width:66px; height:66px; margin:-33px 0 0 -33px; }
+      .blackhole.blackhole-sm .bh-ring{ width:52px; height:20px; margin:-10px 0 0 -26px; }
       .blackhole.blackhole-sm .bh-core{ width:24px; height:14px; margin:-7px 0 0 -12px; }
     }
 
