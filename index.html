@@ -168,6 +168,44 @@
       100% { transform:translate3d(0,0,0); }
     }
 
+    /* Small asteroid animation */
+    .asteroid{
+      position:fixed; left:-60px; top:22vh; width:30px; height:20px;
+      pointer-events:none; z-index:1; opacity:0;
+      animation: asteroidDrift 28s linear infinite;
+      will-change: transform;
+      contain:layout style paint;
+    }
+    .asteroid-rock{
+      position:absolute; inset:0;
+      border-radius:58% 44% 54% 48% / 56% 44% 58% 48%;
+      background:radial-gradient(circle at 30% 30%, #c4ccd4 0%, #8a949d 34%, #5a636d 68%, #3a424a 100%);
+      box-shadow: inset -3px -2px 4px rgba(0,0,0,.35), 0 0 8px rgba(180,210,255,.06);
+      transform-origin:50% 50%;
+      animation: asteroidSpin 7s linear infinite;
+    }
+    .asteroid-rock::before,.asteroid-rock::after{
+      content:""; position:absolute; border-radius:50%; background:rgba(45,52,59,.6);
+      box-shadow: inset 1px 1px 1px rgba(255,255,255,.08);
+    }
+    .asteroid-rock::before{ width:5px; height:4px; left:7px; top:5px; }
+    .asteroid-rock::after{ width:3px; height:3px; right:7px; bottom:5px; }
+    .asteroid-trail{
+      position:absolute; right:20px; top:50%; width:38px; height:2px; margin-top:-1px;
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(180,210,255,.14), rgba(210,230,255,.22));
+      transform:rotate(-6deg); transform-origin:right center;
+      border-radius:2px;
+      opacity:.9;
+    }
+    @keyframes asteroidDrift{
+      0%   { transform:translate3d(0,0,0); opacity:0; }
+      4%   { opacity:.72; }
+      50%  { transform:translate3d(58vw,12vh,0); opacity:.72; }
+      96%  { opacity:.72; }
+      100% { transform:translate3d(112vw,24vh,0); opacity:0; }
+    }
+    @keyframes asteroidSpin{ to{ transform:rotate(360deg); } }
+
     @media (max-width: 700px){
       .blackhole{ width:120px; height:84px; left:4vw; top:8vh; opacity:.68; }
       .bh-disk{ width:96px; height:96px; margin:-48px 0 0 -48px; }
@@ -177,6 +215,8 @@
       .blackhole.blackhole-sm .bh-disk{ width:66px; height:66px; margin:-33px 0 0 -33px; }
       .blackhole.blackhole-sm .bh-ring{ width:52px; height:20px; margin:-10px 0 0 -26px; }
       .blackhole.blackhole-sm .bh-core{ width:24px; height:14px; margin:-7px 0 0 -12px; }
+      .asteroid{ width:24px; height:16px; top:20vh; animation-duration:24s; }
+      .asteroid-trail{ width:28px; right:16px; }
     }
 
     .wrap{
@@ -601,7 +641,7 @@
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation:none !important; transition:none !important;}
       body.opening .scene{opacity:0}
-      .shooting-stars{display:none;}
+      .shooting-stars,.asteroid{display:none;}
     }
   </style>
 </head>
@@ -620,6 +660,10 @@
     <div class="bh-disk"></div>
     <div class="bh-ring"></div>
     <div class="bh-core"></div>
+  </div>
+  <div class="asteroid" aria-hidden="true">
+    <span class="asteroid-trail"></span>
+    <span class="asteroid-rock"></span>
   </div>
   <div class="side-glow left" aria-hidden="true"></div>
   <div class="side-glow right" aria-hidden="true"></div>
