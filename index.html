@@ -829,7 +829,10 @@
         }
         opened = true;
         document.body.classList.add('opening');
-        try { sessionStorage.setItem('vibewkd_portal_opened', '1'); } catch (_) {}
+        try {
+          sessionStorage.setItem('vibewkd_portal_opened', '1');
+          sessionStorage.setItem('vibewkd_portal_entered', '1');
+        } catch (_) {}
         navTimer = setTimeout(function () { window.location.href = target; }, 950);
       }
 
