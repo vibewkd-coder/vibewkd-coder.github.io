@@ -69,13 +69,13 @@
 
     /* Small blackhole animation */
     .blackhole{
-      position:fixed; left:72%; top:16vh; width:170px; height:120px;
+      position:fixed; left:6vw; top:8vh; width:170px; height:120px;
       pointer-events:none; z-index:1;
       background:transparent;
       filter:drop-shadow(0 0 10px rgba(124,199,255,.06));
       contain:layout style;
       transform-origin:50% 50%;
-      animation: bhDrift 16s ease-in-out infinite;
+      animation: bhDrift 28s cubic-bezier(.42,0,.58,1) infinite;
       will-change: transform;
       opacity:.8;
       overflow:visible;
@@ -130,10 +130,11 @@
       background:transparent;
     }
 
+    /* Smaller blackhole uses a separate lower path (no collision with the big one) */
     .blackhole.blackhole-sm{
-      left:16%; top:68vh; width:110px; height:80px;
+      left:8vw; top:68vh; width:110px; height:80px;
       opacity:.55;
-      animation: bhDriftSm 18s ease-in-out infinite reverse;
+      animation: bhDriftSm 32s cubic-bezier(.42,0,.58,1) infinite;
       filter:drop-shadow(0 0 8px rgba(124,199,255,.04));
       background:transparent;
     }
@@ -144,25 +145,35 @@
 
     @keyframes bhSpin{ to{ transform:rotate(346deg); } }
     @keyframes bhPulse{ 0%,100%{ transform:scale(1); opacity:.52; } 50%{ transform:scale(1.05); opacity:.72; } }
+    /* Upper roaming path */
     @keyframes bhDrift{
-      0%,100%{ transform:translate3d(0,0,0); }
-      25%{ transform:translate3d(-14px,8px,0); }
-      50%{ transform:translate3d(-6px,16px,0); }
-      75%{ transform:translate3d(10px,6px,0); }
+      0%   { transform:translate3d(0,0,0); }
+      15%  { transform:translate3d(34vw,4vh,0); }
+      30%  { transform:translate3d(62vw,16vh,0); }
+      45%  { transform:translate3d(42vw,28vh,0); }
+      60%  { transform:translate3d(12vw,24vh,0); }
+      75%  { transform:translate3d(-2vw,14vh,0); }
+      90%  { transform:translate3d(18vw,4vh,0); }
+      100% { transform:translate3d(0,0,0); }
     }
+    /* Lower roaming path (kept below the upper path to avoid collisions) */
     @keyframes bhDriftSm{
-      0%,100%{ transform:translate3d(0,0,0); }
-      25%{ transform:translate3d(10px,-6px,0); }
-      50%{ transform:translate3d(4px,-12px,0); }
-      75%{ transform:translate3d(-8px,-4px,0); }
+      0%   { transform:translate3d(0,0,0); }
+      15%  { transform:translate3d(24vw,-10vh,0); }
+      30%  { transform:translate3d(56vw,-2vh,0); }
+      45%  { transform:translate3d(66vw,8vh,0); }
+      60%  { transform:translate3d(36vw,10vh,0); }
+      75%  { transform:translate3d(10vw,4vh,0); }
+      90%  { transform:translate3d(-2vw,-4vh,0); }
+      100% { transform:translate3d(0,0,0); }
     }
 
     @media (max-width: 700px){
-      .blackhole{ width:120px; height:84px; left:auto; right:4vw; top:10vh; opacity:.68; }
+      .blackhole{ width:120px; height:84px; left:4vw; top:8vh; opacity:.68; }
       .bh-disk{ width:96px; height:96px; margin:-48px 0 0 -48px; }
       .bh-ring{ width:76px; height:28px; margin:-14px 0 0 -38px; }
       .bh-core{ width:34px; height:18px; margin:-9px 0 0 -17px; }
-      .blackhole.blackhole-sm{ width:78px; height:58px; left:6vw; top:72vh; right:auto; opacity:.46; }
+      .blackhole.blackhole-sm{ width:78px; height:58px; left:6vw; top:70vh; opacity:.46; }
       .blackhole.blackhole-sm .bh-disk{ width:66px; height:66px; margin:-33px 0 0 -33px; }
       .blackhole.blackhole-sm .bh-ring{ width:52px; height:20px; margin:-10px 0 0 -26px; }
       .blackhole.blackhole-sm .bh-core{ width:24px; height:14px; margin:-7px 0 0 -12px; }
