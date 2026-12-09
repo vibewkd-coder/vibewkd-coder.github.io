@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vibewkd ? Portfolio Login</title>
+  <meta name="description" content="vibewkd portfolio login">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --bg2:#12161b; --panel:rgba(21,25,31,.72); --line:rgba(255,255,255,.10);
+      --text:#eef2f6; --muted:#a7b1bc; --accent:#86d9ae; --accent2:#ffd28a; --danger:#ff9b9b;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); font-family:"Space Grotesk",system-ui,sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(134,217,174,.18), transparent 60%),
+        radial-gradient(700px 420px at 90% 20%, rgba(255,210,138,.12), transparent 60%),
+        linear-gradient(180deg, #090b0e 0%, #10141a 100%);
+      overflow:hidden;
+    }
+    .grid{
+      position:fixed; inset:0; pointer-events:none; opacity:.35;
+      background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:radial-gradient(circle at center, black 35%, transparent 100%);
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(42px)}}
+    .orb{position:absolute; border-radius:999px; filter:blur(10px); opacity:.7; mix-blend-mode:screen; animation: float 10s ease-in-out infinite;}
+    .orb.a{width:260px;height:260px;left:-60px;top:12%;background:rgba(134,217,174,.18); animation-duration:12s}
+    .orb.b{width:220px;height:220px;right:8%;top:8%;background:rgba(255,210,138,.14); animation-duration:10s; animation-delay:-2s}
+    .orb.c{width:180px;height:180px;right:18%;bottom:10%;background:rgba(142,203,255,.12); animation-duration:13s; animation-delay:-4s}
+    @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-18px,0)}}
+    .wrap{position:relative; min-height:100%; display:grid; place-items:center; padding:24px;}
+    .card{
+      width:min(980px, 100%); min-height:560px; display:grid; grid-template-columns:1.05fr .95fr;
+      border:1px solid var(--line); border-radius:24px; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      overflow:hidden; position:relative;
+      transform:translateY(10px); opacity:0; animation: rise .8s cubic-bezier(.2,.8,.2,1) .1s forwards;
+    }
+    @keyframes rise{to{transform:translateY(0);opacity:1}}
+    .card::before{
+      content:""; position:absolute; inset:-1px; padding:1px; border-radius:24px;
+      background:linear-gradient(120deg, rgba(134,217,174,.45), rgba(255,255,255,.05), rgba(255,210,138,.35));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.7;
+    }
+    .left{padding:42px 40px; display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid var(--line); background:linear-gradient(180deg, rgba(134,217,174,.06), transparent 35%);}
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:44px;height:44px;border-radius:14px; display:grid; place-items:center; font-weight:700; color:#0d1310;
+      background:linear-gradient(135deg, var(--accent), #baf0d3); box-shadow:0 10px 24px rgba(134,217,174,.25);
+    }
+    .brand h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:12px;font-family:"IBM Plex Mono",monospace}
+    .hero h2{margin:28px 0 12px;font-size:clamp(30px,4.6vw,52px);line-height:1.02;letter-spacing:-.02em}
+    .hero h2 .glow{color:var(--accent); text-shadow:0 0 24px rgba(134,217,174,.25)}
+    .hero p{margin:0;max-width:480px;color:#c7d0d9;line-height:1.7;font-size:15px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dbe3ea;font-size:12px}
+    .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-family:"IBM Plex Mono",monospace}
+    .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(134,217,174,.10)}
+
+    .right{padding:40px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.12)}
+    .panel{width:100%; max-width:390px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;border:1px solid rgba(134,217,174,.25);background:rgba(134,217,174,.08);color:#c9f0dc;font-size:11px;font-family:"IBM Plex Mono",monospace;margin-bottom:16px}
+    .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.35}}
+    .panel h3{margin:0;font-size:28px;letter-spacing:-.01em}
+    .panel > p{margin:8px 0 22px;color:var(--muted);line-height:1.6;font-size:14px}
+    .field{margin-bottom:14px}
+    label{display:block;margin-bottom:7px;font-size:12px;color:#d6dde5}
+    .input{
+      width:100%; padding:13px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04); color:var(--text); font:inherit; outline:none; transition:.2s ease;
+    }
+    .input::placeholder{color:#7f8a96}
+    .input:hover{border-color:rgba(255,255,255,.18)}
+    .input:focus{border-color:rgba(134,217,174,.55); box-shadow:0 0 0 4px rgba(134,217,174,.10)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 18px;color:var(--muted);font-size:12px}
+    .row label{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);cursor:pointer}
+    .row a{color:#d8e1ea;text-decoration:none}
+    .row a:hover{color:var(--accent)}
+    .btn{
+      width:100%; padding:13px 16px; border:0; border-radius:12px; cursor:pointer; font:700 14px "Space Grotesk",sans-serif;
+      color:#0d1411; background:linear-gradient(135deg, var(--accent), #bfead5);
+      box-shadow:0 10px 24px rgba(134,217,174,.20); transition:transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      position:relative; overflow:hidden;
+    }
+    .btn:hover{transform:translateY(-1px); filter:saturate(1.05); box-shadow:0 14px 30px rgba(134,217,174,.26)}
+    .btn:active{transform:translateY(0)}
+    .btn .shine{position:absolute; inset:0; background:linear-gradient(110deg, transparent 20%, rgba(255,255,255,.45) 50%, transparent 80%); transform:translateX(-120%); animation:shine 3.2s ease-in-out infinite}
+    @keyframes shine{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+    .status{min-height:20px;margin-top:12px;font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+    .status.ok{color:#a9e7c7}
+    .status.err{color:var(--danger)}
+    .links{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .link{
+      color:#dce5ee;text-decoration:none;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+      transition:.2s ease;
+    }
+    .link:hover{border-color:rgba(134,217,174,.35); color:var(--accent); transform:translateY(-1px)}
+    .foot{margin-top:26px;color:#8f9aa6;font-size:12px}
+    .foot strong{color:#d7e0e8;font-weight:500}
+
+    @media (max-width: 900px){
+      body{overflow:auto}
+      .card{grid-template-columns:1fr; min-height:auto}
+      .left{border-right:0;border-bottom:1px solid var(--line); padding:30px 24px}
+      .right{padding:28px 24px}
+      .wrap{padding:16px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none !important; transition:none !important}
+      .card{opacity:1; transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Portfolio login">
+      <div class="left">
+        <div>
+          <div class="brand">
+            <div class="logo">W</div>
+            <div>
+              <h1>vibewkd</h1>
+              <p>developer portfolio</p>
+            </div>
+          </div>
+
+          <div class="hero">
+            <h2>Build. Ship.<br><span class="glow">Stay vibing.</span></h2>
+            <p>Welcome to my personal space. This is the front door to my projects, experiments, and tools ? clean, simple, and always evolving.</p>
+            <div class="chips">
+              <span class="chip">Web Projects</span>
+              <span class="chip">C Playground</span>
+              <span class="chip">RAG AI Hub</span>
+              <span class="chip">Tools &amp; Experiments</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span>portfolio access</span>
+          <span>made by wkd</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel">
+          <div class="eyebrow"><span class="dot"></span> secure-ish vibes only</div>
+          <h3>Welcome back</h3>
+          <p>Sign in to continue to the portfolio. (Demo login UI ? no real password needed.)</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input class="input" id="name" name="name" type="text" placeholder="your name" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="input" id="password" name="password" type="password" placeholder="anything works" autocomplete="current-password">
+            </div>
+            <div class="row">
+              <label><input type="checkbox" id="remember" checked> Remember me</label>
+              <a href="https://vibewkd-coder.github.io/vibewkd/" id="skipLink">Skip to portfolio</a>
+            </div>
+            <button class="btn" type="submit"><span class="shine"></span>Enter Portfolio</button>
+            <div id="status" class="status" aria-live="polite"></div>
+          </form>
+
+          <div class="links">
+            <a class="link" href="https://vibewkd-coder.github.io/vibewkd/" target="_blank" rel="noopener">Open Dashboard</a>
+            <a class="link" href="https://github.com/vibewkd-coder" target="_blank" rel="noopener">GitHub</a>
+          </div>
+
+          <div class="foot">Built by <strong>wkd studios??</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const nameEl = document.getElementById('name');
+      const passEl = document.getElementById('password');
+      const rememberEl = document.getElementById('remember');
+      const status = document.getElementById('status');
+      const target = 'https://vibewkd-coder.github.io/vibewkd/';
+
+      try {
+        const saved = localStorage.getItem('vibewkd_login_name');
+        if (saved) nameEl.value = saved;
+      } catch (_) {}
+
+      function setStatus(msg, cls) {
+        status.className = 'status' + (cls ? ' ' + cls : '');
+        status.textContent = msg || '';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = (nameEl.value || '').trim();
+        const pass = (passEl.value || '').trim();
+
+        if (!name) { setStatus('Please enter your name.', 'err'); nameEl.focus(); return; }
+        if (!pass) { setStatus('Please enter a password (demo).', 'err'); passEl.focus(); return; }
+
+        try {
+          if (rememberEl.checked) localStorage.setItem('vibewkd_login_name', name);
+          else localStorage.removeItem('vibewkd_login_name');
+          localStorage.setItem('vibewkd_login_ok', '1');
+        } catch (_) {}
+
+        setStatus('Welcome, ' + name + '! Opening portfolio...', 'ok');
+        const btn = form.querySelector('.btn');
+        btn.disabled = true;
+        btn.style.opacity = '.8';
+        btn.style.cursor = 'wait';
+        setTimeout(function () { window.location.href = target; }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
