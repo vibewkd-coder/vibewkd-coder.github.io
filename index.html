@@ -201,8 +201,34 @@
       box-shadow:0 10px 28px rgba(0,0,0,.22);
     }
     .top-brand .logo{
-      width:42px; height:42px; display:grid; place-items:center; flex:0 0 auto;
+      width:42px; height:42px; display:grid; place-items:center; flex:0 0 auto; position:relative;
       filter: drop-shadow(0 8px 18px rgba(120, 220, 180, 0.18));
+    }
+    .top-brand .logo::before{
+      content:""; position:absolute; inset:-4px; border-radius:14px;
+      background:radial-gradient(circle at 50% 65%, rgba(255,190,120,.28), rgba(255,120,70,.10) 45%, rgba(255,120,70,0) 72%);
+      filter:blur(4px);
+      opacity:.75;
+      animation: logoFireGlow 1.8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .top-brand .logo::after{
+      content:""; position:absolute; right:-2px; top:-2px; width:10px; height:14px;
+      background:radial-gradient(ellipse at 50% 75%, rgba(255,245,210,.95) 0%, rgba(255,205,120,.95) 30%, rgba(255,130,60,.85) 62%, rgba(255,90,50,0) 80%);
+      border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;
+      transform-origin:50% 100%;
+      animation: logoFlame .9s ease-in-out infinite alternate;
+      filter:drop-shadow(0 0 6px rgba(255,140,80,.45));
+      pointer-events:none;
+    }
+    @keyframes logoFireGlow{
+      0%,100%{ transform:scale(.96); opacity:.45; }
+      50%{ transform:scale(1.06); opacity:.9; }
+    }
+    @keyframes logoFlame{
+      0%{ transform:scaleX(1) scaleY(1) rotate(-4deg); opacity:.8; }
+      50%{ transform:scaleX(.88) scaleY(1.1) rotate(3deg); opacity:1; }
+      100%{ transform:scaleX(1.04) scaleY(.94) rotate(-2deg); opacity:.88; }
     }
     .top-brand .logo-mark{ width:42px; height:42px; display:block; }
     .top-brand-name{
@@ -211,6 +237,30 @@
       color:#f2f8f5;
       line-height:1;
       text-shadow:0 1px 10px rgba(134,217,174,.12);
+      display:inline-flex; align-items:flex-end; gap:6px;
+      position:relative;
+    }
+    .brand-fire{
+      position:relative;
+      width:14px; height:18px; display:inline-block; margin-left:2px;
+      transform:translateY(-1px);
+      filter:drop-shadow(0 0 6px rgba(255,150,90,.35));
+    }
+    .brand-fire i{
+      position:absolute; left:50%; bottom:0; border-radius:50% 50% 45% 45% / 65% 65% 35% 35%;
+      transform:translateX(-50%);
+      transform-origin:50% 100%;
+      background:radial-gradient(ellipse at 50% 75%, rgba(255,245,210,.95) 0%, rgba(255,210,120,.95) 28%, rgba(255,130,60,.9) 60%, rgba(255,90,50,0) 78%);
+      animation: brandFlame .9s ease-in-out infinite alternate;
+      mix-blend-mode:screen;
+    }
+    .brand-fire i:nth-child(1){ width:14px; height:18px; margin-left:0; animation-duration:.85s; }
+    .brand-fire i:nth-child(2){ width:10px; height:14px; margin-left:-3px; bottom:1px; opacity:.9; animation-duration:.72s; animation-delay:-.2s; }
+    .brand-fire i:nth-child(3){ width:8px; height:11px; margin-left:3px; bottom:1px; opacity:.85; animation-duration:.68s; animation-delay:-.35s; }
+    @keyframes brandFlame{
+      0%{ transform:translateX(-50%) scaleX(1) scaleY(1) skewX(-2deg); opacity:.85; }
+      50%{ transform:translateX(-50%) scaleX(.9) scaleY(1.08) skewX(2deg); opacity:1; }
+      100%{ transform:translateX(-50%) scaleX(1.05) scaleY(.94) skewX(-1deg); opacity:.9; }
     }
 
     .portal-wrap{
@@ -423,7 +473,8 @@
       .side-glow.right{ right:-38px; }
       .top-brand{ top:12px; left:12px; padding:7px 10px 7px 7px; gap:9px; }
       .top-brand .logo,.top-brand .logo-mark{ width:36px; height:36px; }
-      .top-brand-name{ font-size:16px; }
+      .top-brand-name{ font-size:16px; gap:5px; }
+      .brand-fire{ width:12px; height:16px; }
     }
 
     .foot{
@@ -639,7 +690,7 @@
             <circle cx="14.5" cy="20" r="1" fill="#7EF0BE" opacity="0.8"/>
           </svg>
         </div>
-        <span class="top-brand-name">vibewkd</span>
+        <span class="top-brand-name">vibewkd<span class="brand-fire" aria-hidden="true"><i></i><i></i><i></i></span></span>
       </div>
 
       <button class="portal-wrap" id="portalBtn" aria-label="Enter portal">
