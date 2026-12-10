@@ -631,10 +631,31 @@
       .subtitle{font-size:14px}
       .core-label{font-size:10px}
     }
+    /* Low-end / small-device performance mode */
+    html.low-end .side-glow,
+    html.low-end .blackhole,
+    html.low-end .asteroid,
+    html.low-end .shooting-stars { display: none !important; }
+    html.low-end .grid { opacity: .18; }
+    html.low-end .top-brand,
+    html.low-end .core::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    html.low-end .top-brand { background: rgba(13,18,23,.88); }
+    html.low-end .portal-glow,
+    html.low-end .logo-fire-dust,
+    html.low-end .brand-fire { animation: none !important; }
+    html.low-end .ring,
+    html.low-end .core-icon,
+    html.low-end .star { animation-duration: calc(var(--d, 8s) * 1.5); }
+    @media (max-width: 700px), (pointer: coarse) {
+      .top-brand, .core::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .top-brand { background: rgba(13,18,23,.88); }
+      .side-glow { filter: blur(14px); opacity: .2; }
+      .blackhole.blackhole-sm, .asteroid { display: none; }
+    }
     @media (prefers-reduced-motion: reduce){
       *,*::before,*::after{animation:none !important; transition:none !important;}
       body.opening .scene{opacity:0}
-      .shooting-stars,.asteroid{display:none;}
+      .shooting-stars,.asteroid,.blackhole,.side-glow{display:none;}
     }
   </style>
 </head>
@@ -771,10 +792,15 @@
       var opened = false;
       var navTimer = null;
 
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var lowEnd = reduced || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (window.innerWidth && window.innerWidth <= 700);
+      if (lowEnd) document.documentElement.classList.add('low-end');
+
       // tiny stars (kept small for performance)
       var stars = document.getElementById('stars');
-      if (stars) {
-        for (var i = 0; i < 14; i++) {
+      if (stars && !reduced) {
+        var starCount = lowEnd ? 8 : 14;
+        for (var i = 0; i < starCount; i++) {
           var s = document.createElement('span');
           s.className = 'star';
           s.style.left = (Math.random() * 100) + '%';
@@ -790,8 +816,8 @@
 
       // small falling stars (limited for low memory)
       var shootingStars = document.getElementById('shootingStars');
-      if (shootingStars) {
-        var count = 5;
+      if (shootingStars && !reduced) {
+        var count = lowEnd ? 2 : 5;
         for (var j = 0; j < count; j++) {
           var fs = document.createElement('span');
           fs.className = 'falling-star' + (j % 3 === 0 ? ' alt' : '');
